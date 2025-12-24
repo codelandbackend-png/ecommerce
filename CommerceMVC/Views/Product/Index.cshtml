@@ -1,0 +1,43 @@
+﻿@model List<Product>
+
+<style>
+    table, th, td {
+        border: 1px solid black;
+        border-collapse: collapse;
+    }
+</style>
+<table>
+    <thead>
+        <tr>
+            <td>Id</td>
+            <td>Name</td>
+            <td>Price</td>
+            <td>Stock</td>
+            <td>CategoryName</td>
+            <td>Edit</td>
+            <td>Delete</td>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+                <th>@item.Id</th>
+                <th>@item.Name</th>
+                <th>@item.Price</th>
+                <th>@item.Stock</th>
+                <th>@item.CategoryName</th>
+                <th>
+                    <a href="Category/Edit/@item.Id">Edit</a>
+                    <a href="Category/Delete/@item.Id">Delete</a>
+                </th>
+            </tr>
+        }
+
+    </tbody>
+
+</table>
+
+<a asp-controller="Product" asp-action="Add">Əlavə et</a>
